@@ -1,0 +1,8 @@
+# Local diagnostics and generated browser artifacts
+/debug.log
+/diagnostics/
+/backups/
+/previews/
+
+# Local dependencies
+/node_modules/
