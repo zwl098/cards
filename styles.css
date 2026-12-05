@@ -1173,3 +1173,52 @@ html.tab-layout #frame>main>section:not(#homeView){flex-shrink:0;padding-top:12p
 .author-note-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 .author-note-close{margin-top:16px;height:38px}
 
+/* A readable view of one collected snapshot, separate from the fixed card frame. */
+.reading-row{display:flex;justify-content:center;margin-top:12px}
+.reading-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:8px 24px;border:1px solid #bfae9388;border-radius:22px;background:#fffaf2;color:var(--ink);font-size:15px;font-weight:750;letter-spacing:.08em}
+.reading-button span{color:var(--bronze);font-size:18px;font-weight:400}
+.reading-button:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+#dialog.person-reading{width:min(calc(100% - 24px),540px);max-height:min(86vh,760px);max-height:min(86svh,760px);padding:24px 26px 0;background:#fffcf6;color:var(--ink)}
+.person-reading .dialog-head{margin-bottom:20px}
+.person-reading .dialog-head h2{font-size:16px;letter-spacing:.08em}
+.person-reading-copy{font-size:16px;line-height:1.85;color:var(--ink);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.person-reading-copy .reading-kind{margin:0;color:var(--bronze);font-size:13px;font-weight:750;letter-spacing:.08em}
+.reading-person-head h3{font-size:29px;line-height:1.4;letter-spacing:.04em;margin:6px 0}
+.person-reading-copy .reading-serial{font:12px ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.06em;margin:0}
+.reading-section{margin-top:24px}
+.person-reading-copy .reading-section p{margin:4px 0 0}
+.reading-section h4{font-size:14px;font-weight:750;margin:0 0 8px;letter-spacing:.06em;color:var(--bronze)}
+.reading-section h4 span{font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:12px}
+.reading-life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}
+.reading-life dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.reading-life dd{font-size:15px;line-height:1.6;margin:0;font-variant-numeric:tabular-nums}
+.reading-life strong{font-weight:750}
+.reading-wish blockquote{margin:0;padding:0 0 0 16px;border-left:2px solid #c6a96d;font-size:20px;font-weight:750;line-height:1.8}
+.reading-insight{padding:16px 18px;border-radius:12px;background:#f0e8da}
+.reading-basis a{display:inline-block;font-size:14px;margin-top:12px;color:#155cb0;text-decoration:underline;text-underline-offset:.2em;min-height:36px;padding:3px 0}
+.reading-basis a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.reading-settings{margin:24px 0 0;border-top:1px solid #dcd2c2;padding-top:14px;font-size:15px}
+.reading-settings summary{cursor:pointer;color:var(--bronze);font-size:14px;font-weight:750;min-height:36px;padding:3px 0}
+.reading-settings summary:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+.reading-attributes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.reading-attributes>div{display:flex;gap:8px;align-items:baseline}
+.reading-attributes dt{font-size:13px;color:var(--muted)}
+.reading-attributes dd{margin:0;font-variant-numeric:tabular-nums}
+.person-reading-copy .reading-note{font-size:13px;line-height:1.8;color:#716675;margin:22px 0}
+.reading-actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:16px 0 max(18px,env(safe-area-inset-bottom));border-top:1px solid #dcd2c2;background:#fffcf6}
+.reading-actions button{min-height:44px;border:1px solid #bfae9388;border-radius:12px;padding:9px 16px;font-size:14px;font-weight:750;line-height:1.6;background:#fffaf2}
+.reading-actions button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.reading-favorite{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-right:auto}
+.reading-favorite svg{width:17px;height:17px}
+.reading-favorite[aria-pressed=true]{color:#bd2a5b;border-color:#bd2a5b66;background:#fff0f5}
+.reading-favorite[aria-pressed=true] svg{fill:currentColor}
+.reading-close{color:var(--ink)}
+@media(max-width:420px){
+  #dialog.person-reading{padding:20px 18px 0}
+  .reading-person-head h3{font-size:26px}
+  .reading-life{gap:8px}
+  .reading-life dd{font-size:14px}
+  .reading-wish blockquote{font-size:19px;padding-left:12px}
+  .reading-actions button{padding:9px 12px}
+}
+

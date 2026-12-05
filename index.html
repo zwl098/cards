@@ -104,11 +104,25 @@ Noto Sans CJK font subset — Copyright 2010-2012, Google Corporation.
 
 -->
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="storage.css">
+<link rel="stylesheet" href="encounters.css">
 
 
+<script src="reading.js" defer></script>
+<script src="encounters.js" defer></script>
+<script src="storage.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
+<dialog id="storageNotice" class="storage-notice" role="alertdialog" aria-modal="true" aria-labelledby="storageTitle" aria-describedby="storageMessage">
+  <h2 id="storageTitle">正在确认存档</h2>
+  <p id="storageMessage">请稍候。</p>
+  <div class="storage-actions">
+    <button type="button" id="storageRetry" hidden>重试保存</button>
+    <button type="button" id="storageExport" hidden>导出原始存档</button>
+    <button type="button" id="storageReload">刷新读取进度</button>
+  </div>
+</dialog>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="dim" id="dim" aria-hidden="true"></div>
 <div class="ur-rays" id="rays" aria-hidden="true"><i></i></div>
@@ -173,6 +187,7 @@ Noto Sans CJK font subset — Copyright 2010-2012, Google Corporation.
     <div class="result-bar"><button class="back" id="resultBack"><span data-icon="back"></span><span id="resultBackLabel">返回开包</span></button><span class="result-progress" id="resultProgress" hidden></span><button class="icon-button favorite" id="favoriteButton" data-icon="heart" aria-label="收藏档案" aria-pressed="false"></button></div>
     <p class="past-line" id="pastLine" hidden></p>
     <div class="card-stage" id="cardStage"><div class="pool" aria-hidden="true"><i></i><i></i><i></i></div><div class="aura" aria-hidden="true"></div><div class="card-stack" id="cardStack" aria-hidden="true"></div><article class="card" id="personCard"></article></div>
+    <div class="reading-row" id="readingRow" hidden><button type="button" class="reading-button" id="readPersonButton" aria-haspopup="dialog">读读这个人<span aria-hidden="true">↗</span></button></div>
     <div class="share-row" id="shareRow" hidden><button type="button" class="share-button" id="shareButton"></button></div>
     <div class="cta-row"><button class="primary" id="againButton"><span class="lead" data-icon="star"></span><span id="againLabel">下一包</span><span class="again-dots" id="againDots" aria-hidden="true"></span><span class="arrow" data-icon="arrow"></span></button></div>
   </section>
@@ -188,6 +203,7 @@ Noto Sans CJK font subset — Copyright 2010-2012, Google Corporation.
   </section>
   <section class="binder" id="binderView" hidden aria-labelledby="binderTitle">
     <h2 id="binderTitle">图鉴</h2><p id="binderCount"></p>
+    <button type="button" class="encounter-records-entry" id="encounterRecordsButton" aria-haspopup="dialog" hidden>遇见记录 · 0</button>
     <div class="binder-controls">
       <div class="binder-tabs"><button id="allTab" aria-pressed="true">全部</button><button id="favoritesTab" aria-pressed="false">已收藏</button></div>
       <div class="binder-sort">
